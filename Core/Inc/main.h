@@ -68,6 +68,9 @@ void led_Show(void);
 #define button_GPIO_Port GPIOA
 #define button2_Pin GPIO_PIN_12
 #define button2_GPIO_Port GPIOB
+
+
+typedef uint32_t uint;
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */

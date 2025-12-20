@@ -232,6 +232,17 @@ void syncBuffers(void)
 }
 //----------------------------------------------------------------------------
 
+void clearLedLineBuf(void)
+{
+	volatile uint16_t i = 0;
+	//for ( i = DELAY_LEN; i < ARRAY_LEN; i++ ) BUF_DMA[i] = LOW;
+	for ( i = 0; i < LED_COUNT; i++ )
+	{
+		ledLine[i].r = 0;
+		ledLine[i].g = 0;
+		ledLine[i].b = 0;
+	}
+}
 void clearLedLine(void)
 {
 	volatile uint16_t i = 0;

@@ -21,7 +21,7 @@ extern "C" {
 #include "extern.h"
 
 #define DELAY_LEN 120
-#define LED_COUNT 300
+#define LED_COUNT 70
 //#define LED_COUNT1 30
 #define ARRAY_LEN DELAY_LEN + LED_COUNT*24
 #define HIGH 80
@@ -44,6 +44,7 @@ void ws2812_init(void);
 void ws2812_pixel_rgb_to_buf_dma(uint8_t Rpixel , uint8_t Gpixel, uint8_t Bpixel, uint16_t posX);
 void setColorInBuffByBytes(uint8_t R, uint8_t G, uint8_t B, int16_t addr);
 void clearLedLine(void);
+void clearLedLineBuf(void);
 void syncBuffers(void);
 void ledShowSync(void);
 rgb setHSV_fast(uint8_t h, uint8_t s, uint8_t v);

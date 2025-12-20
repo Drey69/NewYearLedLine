@@ -6,6 +6,7 @@
  */
 
 #include "effects.h"
+#include "new_effects.h"
 #include "effectsAuto.h"
 
 extern uint8_t readyLineFlag;
@@ -28,12 +29,13 @@ void showAll(void)
 	readyLineFlag = 0;
 	while(1)
 	{
-	starsFlash(1000);
+	snow_effect(6000000);
+	//starsFlash(1000);
 	//mentovshina();
-	clearLedLine();
-	TravelingPixels();
-	RuningLites();
-		eff_rainbow();
+	//clearLedLine();
+	//TravelingPixels();
+	//RuningLites();
+	//	eff_rainbow();
 		//clearLedLine();
 	/*	for (int j = 0; j < 50; j++)
 		{
@@ -52,80 +54,80 @@ void showAll(void)
 
 		}*/
 	//	blowEffect(5, 100);
-		randomize();
-		pixelFill((rgb) {{10},{200},{10}});
-		fillRainbow(200);
-			for(int i = 0; i < 1000; i++)
-			{
-
-				shiftRight();
-				delay(5);
-
-				ledShowSync();
-				while(readyLineFlag);
-			}
-			int op = LED_COUNT + LED_COUNT1;
-			for(int pp = 0; pp < 10; pp++)
-			{
-				for ( int i = 0; i < op; i++ )
-				{
-					writeLine(0, 0, 0);
-					eff_Turn1(TURN_LEFT, 200);
-					led_Show();
-					while(readyLineFlag); // перед тем как менять чтото в памяти нужно даждатся отправки
-					delay(1);
-				}
-				for ( int i = 0; i < op; i++ )
-				{
-					writeLine(0, 0, 0);
-					eff_Turn1(TURN_RIGHT, 200);
-					led_Show();
-					while(readyLineFlag);
-					delay(1);
-				}
-			}
-			delay(20);
-			writeHalfLine(0, ledTest);
-			led_Show();
-			delay(300);
-			clearLedLine();
-			writeHalfLine(1, ledTest);
-			led_Show();
-			delay(300);
-			clearLedLine();
-			writeHalfLine(0, ledTest);
-			led_Show();
-			delay(300);
-			clearLedLine();
-			writeHalfLine(1, ledTest);
-			led_Show();
-			delay(300);
-			clearLedLine();
-
-			for ( int i = 0; i <= 150; i++)
-			{
-				writeCastomLine(CENTER_POS-i, CENTER_POS+i, ledTest);
-				led_Show();
-				delay(1);
-			}
-			clearLedLine();
-			for ( int i = 0; i <= 150; i++)
-			{
-				writeCastomLine(CENTER_POS-i, CENTER_POS+i, ledTest);
-				led_Show();
-				delay(1);
-			}
-			clearLedLine();
-			for ( int i = 0; i <= 150; i++)
-			{
-				writeCastomLine(CENTER_POS-i, CENTER_POS+i, ledTest);
-				led_Show();
-				delay(1);
-			}
-
-
-	// END_CODE*******************************
-			HAL_GPIO_TogglePin(led_GPIO_Port, led_Pin);
+	//	randomize();
+	//	pixelFill((rgb) {{10},{200},{10}});
+		//fillRainbow(200);
+//			for(int i = 0; i < 1000; i++)
+//			{
+//
+//				shiftRight();
+//				delay(5);
+//
+//				ledShowSync();
+//				while(readyLineFlag);
+//			}
+//			int op = LED_COUNT + LED_COUNT1;
+//			for(int pp = 0; pp < 10; pp++)
+//			{
+//				for ( int i = 0; i < op; i++ )
+//				{
+//					writeLine(0, 0, 0);
+//					eff_Turn1(TURN_LEFT, 200);
+//					led_Show();
+//					while(readyLineFlag); // перед тем как менять чтото в памяти нужно даждатся отправки
+//					delay(1);
+//				}
+//				for ( int i = 0; i < op; i++ )
+//				{
+//					writeLine(0, 0, 0);
+//					eff_Turn1(TURN_RIGHT, 200);
+//					led_Show();
+//					while(readyLineFlag);
+//					delay(1);
+//				}
+//			}
+//			delay(20);
+//			writeHalfLine(0, ledTest);
+//			led_Show();
+//			delay(300);
+//			clearLedLine();
+//			writeHalfLine(1, ledTest);
+//			led_Show();
+//			delay(300);
+//			clearLedLine();
+//			writeHalfLine(0, ledTest);
+//			led_Show();
+//			delay(300);
+//			clearLedLine();
+//			writeHalfLine(1, ledTest);
+//			led_Show();
+//			delay(300);
+//			clearLedLine();
+//
+//			for ( int i = 0; i <= 150; i++)
+//			{
+//				writeCastomLine(CENTER_POS-i, CENTER_POS+i, ledTest);
+//				led_Show();
+//				delay(1);
+//			}
+//			clearLedLine();
+//			for ( int i = 0; i <= 150; i++)
+//			{
+//				writeCastomLine(CENTER_POS-i, CENTER_POS+i, ledTest);
+//				led_Show();
+//				delay(1);
+//			}
+//			clearLedLine();
+//			for ( int i = 0; i <= 150; i++)
+//			{
+//				writeCastomLine(CENTER_POS-i, CENTER_POS+i, ledTest);
+//				led_Show();
+//				delay(1);
+//			}
+//
+//
+//	// END_CODE*******************************
+//			HAL_GPIO_TogglePin(led_GPIO_Port, led_Pin);
 	}
 }
 //--------------------------------------------------------------------
